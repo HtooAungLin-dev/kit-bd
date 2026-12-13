@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Heart, Mail, MailOpen } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
 import { BIRTHDAY_LETTERS } from '../data/memories';
 
 function WaxSealIcon({ broken }: { broken: boolean }) {
@@ -93,61 +92,55 @@ export function BirthdayLetters() {
           </div>
 
           <article className="lg:col-span-7 bg-white border border-[#EEDCE0] rounded-2xl p-8 md:p-12 shadow-sm flex flex-col justify-between relative overflow-hidden">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeLetter.id}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.2 }}
-                className="flex-1 flex flex-col justify-between"
-              >
+            <div
+              key={activeLetter.id}
+              className="animate-card-enter flex-1 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-4 pb-6 mb-8 border-b border-[#F3E5E8]">
+                  <div className="flex items-center gap-2 text-xs font-medium text-[#8C5B67] tabular-nums">
+                    <Mail className="w-3.5 h-3.5 text-[#BE123C]" />
+                    <span>Letter {activeLetter.number}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Just for you</span>
+                  </div>
+                  <span className="text-xs text-[#8C5B67] tabular-nums">
+                    {Object.keys(openedIds).length} /{' '}
+                    {BIRTHDAY_LETTERS.length} read
+                  </span>
+                </div>
+
+                <p className="font-display italic text-lg text-[#BE123C] mb-3">
+                  {activeLetter.salutation}
+                </p>
+
+                <h3 className="font-display text-2xl md:text-3xl font-semibold text-[#231418] mb-6 [text-wrap:balance]">
+                  {activeLetter.title}
+                </h3>
+
+                <div className="space-y-4 text-[16px] leading-[1.8] text-[#432B31] max-w-[65ch]">
+                  {activeLetter.body.map((paragraph, idx) => (
+                    <p key={idx}>{paragraph}</p>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-10 pt-6 border-t border-[#F3E5E8] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                  <div className="flex items-center justify-between gap-4 pb-6 mb-8 border-b border-[#F3E5E8]">
-                    <div className="flex items-center gap-2 text-xs font-medium text-[#8C5B67] tabular-nums">
-                      <Mail className="w-3.5 h-3.5 text-[#BE123C]" />
-                      <span>Letter {activeLetter.number}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>Just for you</span>
-                    </div>
-                    <span className="text-xs text-[#8C5B67] tabular-nums">
-                      {Object.keys(openedIds).length} /{' '}
-                      {BIRTHDAY_LETTERS.length} read
-                    </span>
-                  </div>
-
-                  <p className="font-display italic text-lg text-[#BE123C] mb-3">
-                    {activeLetter.salutation}
+                  <p className="font-display italic text-lg text-[#9F1239]">
+                    {activeLetter.closing}
                   </p>
-
-                  <h3 className="font-display text-2xl md:text-3xl font-semibold text-[#231418] mb-6 [text-wrap:balance]">
-                    {activeLetter.title}
-                  </h3>
-
-                  <div className="space-y-4 text-[16px] leading-[1.8] text-[#432B31] max-w-[65ch]">
-                    {activeLetter.body.map((paragraph, idx) => (
-                      <p key={idx}>{paragraph}</p>
-                    ))}
-                  </div>
+                  <p className="text-xs text-[#8C5B67] mt-1">
+                    {activeLetter.postscript}
+                  </p>
                 </div>
-
-                <div className="mt-10 pt-6 border-t border-[#F3E5E8] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                  <div>
-                    <p className="font-display italic text-lg text-[#9F1239]">
-                      {activeLetter.closing}
-                    </p>
-                    <p className="text-xs text-[#8C5B67] mt-1">
-                      {activeLetter.postscript}
-                    </p>
-                  </div>
-                  <Heart
-                    className="w-5 h-5 text-[#BE123C] shrink-0"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  />
-                </div>
-              </motion.div>
-            </AnimatePresence>
+                <Heart
+                  className="w-5 h-5 text-[#BE123C] shrink-0"
+                  fill="currentColor"
+                  aria-hidden="true"
+                />
+              </div>
+            </div>
           </article>
         </div>
       </div>

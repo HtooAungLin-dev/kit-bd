@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Heart, Shuffle } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
 import { LOVE_REASONS, MEMORY_PHOTOS } from '../data/memories';
 import { SafeImage } from './SafeImage';
 
@@ -68,84 +67,78 @@ export function LoveNoteDeck({ onSendKiss }: LoveNoteDeckProps) {
         </div>
 
         <div className="bg-[#FDF8F6] border border-[#EEDCE0] rounded-2xl p-6 md:p-10">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={reason.id}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2 }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
-            >
-              <div className="lg:col-span-5">
-                <div className="bg-white p-3 pb-5 rounded-xl border border-[#EEDCE0] shadow-sm max-w-sm mx-auto">
-                  <div className="aspect-[4/5] rounded-lg overflow-hidden mb-3">
-                    <SafeImage
-                      src={matchedPhoto.src}
-                      alt={matchedPhoto.title}
-                      fallbackTitle={matchedPhoto.title}
-                      objectPosition={matchedPhoto.objectPosition}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <p className="text-center font-display italic text-sm text-[#6B4A52]">
-                    {matchedPhoto.title}
-                  </p>
+          <div
+            key={reason.id}
+            className="animate-card-enter grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+          >
+            <div className="lg:col-span-5">
+              <div className="bg-white p-3 pb-5 rounded-xl border border-[#EEDCE0] shadow-sm max-w-sm mx-auto">
+                <div className="aspect-[4/5] rounded-lg overflow-hidden mb-3">
+                  <SafeImage
+                    src={matchedPhoto.src}
+                    alt={matchedPhoto.title}
+                    fallbackTitle={matchedPhoto.title}
+                    objectPosition={matchedPhoto.objectPosition}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
+                <p className="text-center font-display italic text-sm text-[#6B4A52]">
+                  {matchedPhoto.title}
+                </p>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-2 text-xs font-medium text-[#8C5B67] tabular-nums mb-4">
+                  <span>
+                    Reason {reason.number} of{' '}
+                    {String(LOVE_REASONS.length).padStart(2, '0')}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>{matchedPhoto.momentTag}</span>
+                </div>
+
+                <h3 className="font-display text-2xl md:text-4xl font-semibold text-[#231418] leading-tight mb-5 [text-wrap:balance]">
+                  {reason.heading}
+                </h3>
+
+                <p className="text-[16px] md:text-[17px] leading-[1.75] text-[#4E353B] max-w-[54ch] mb-8">
+                  {reason.note}
+                </p>
               </div>
 
-              <div className="lg:col-span-7 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center gap-2 text-xs font-medium text-[#8C5B67] tabular-nums mb-4">
-                    <span>
-                      Reason {reason.number} of{' '}
-                      {String(LOVE_REASONS.length).padStart(2, '0')}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span>{matchedPhoto.momentTag}</span>
-                  </div>
-
-                  <h3 className="font-display text-2xl md:text-4xl font-semibold text-[#231418] leading-tight mb-5 [text-wrap:balance]">
-                    {reason.heading}
-                  </h3>
-
-                  <p className="text-[16px] md:text-[17px] leading-[1.75] text-[#4E353B] max-w-[54ch] mb-8">
-                    {reason.note}
-                  </p>
-                </div>
-
-                <div className="pt-6 border-t border-[#EEDCE0] flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={handlePrev}
-                      aria-label="Previous reason"
-                      className="w-10 h-10 rounded-lg bg-white border border-[#EEDCE0] hover:border-[#BE123C] text-[#231418] flex items-center justify-center transition-colors cursor-pointer"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleNext}
-                      aria-label="Next reason"
-                      className="w-10 h-10 rounded-lg bg-white border border-[#EEDCE0] hover:border-[#BE123C] text-[#231418] flex items-center justify-center transition-colors cursor-pointer"
-                    >
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-
+              <div className="pt-6 border-t border-[#EEDCE0] flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={handleRandom}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#231418] hover:bg-[#3A2228] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                    onClick={handlePrev}
+                    aria-label="Previous reason"
+                    className="w-10 h-10 rounded-lg bg-white border border-[#EEDCE0] hover:border-[#BE123C] text-[#231418] flex items-center justify-center transition-colors cursor-pointer"
                   >
-                    <Shuffle className="w-3.5 h-3.5" />
-                    <span>Show Me Another</span>
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    aria-label="Next reason"
+                    className="w-10 h-10 rounded-lg bg-white border border-[#EEDCE0] hover:border-[#BE123C] text-[#231418] flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={handleRandom}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#231418] hover:bg-[#3A2228] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  <Shuffle className="w-3.5 h-3.5" />
+                  <span>Show Me Another</span>
+                </button>
               </div>
-            </motion.div>
-          </AnimatePresence>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -175,6 +175,7 @@ export default function App() {
                     alt={heroPhoto.title}
                     fallbackTitle={heroPhoto.title}
                     objectPosition={heroPhoto.objectPosition}
+                    priority
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1F1014]/80 via-[#1F1014]/15 to-transparent" />
@@ -200,6 +201,7 @@ export default function App() {
                       alt={childhoodPeek.title}
                       fallbackTitle={childhoodPeek.title}
                       objectPosition={childhoodPeek.objectPosition}
+                      priority
                       className="w-full h-full object-cover"
                     />
                   </div>

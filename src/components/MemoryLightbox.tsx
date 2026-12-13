@@ -23,6 +23,9 @@ export function MemoryLightbox({
   useEffect(() => {
     if (activeIndex === null) return;
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
@@ -34,7 +37,10 @@ export function MemoryLightbox({
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [activeIndex, photos.length, onClose, onSelectIndex]);
 
   if (activeIndex === null || !photos[activeIndex]) {
@@ -71,6 +77,7 @@ export function MemoryLightbox({
             alt={photo.title}
             fallbackTitle={photo.title}
             objectPosition={photo.objectPosition}
+            priority
             className="w-full h-full object-contain max-h-[60vh] lg:max-h-[85vh]"
           />
 

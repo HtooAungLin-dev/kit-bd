@@ -88,7 +88,7 @@ export function BirthdayCake({
     };
   }, [stopMusic]);
 
-  const toggleMusicBox = () => {
+  const toggleMusicBox = async () => {
     if (isPlayingMusic) {
       stopMusic();
       return;
@@ -102,6 +102,9 @@ export function BirthdayCake({
     if (!AudioContextClass) return;
 
     const ctx = new AudioContextClass();
+    if (ctx.state === 'suspended') {
+      await ctx.resume().catch(() => {});
+    }
     audioCtxRef.current = ctx;
     setIsPlayingMusic(true);
 
