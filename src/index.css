@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #fdf8f6;
+    color: #231418;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 36s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scaleY(1) rotate(-1.5deg);
+    opacity: 0.96;
+  }
+  50% {
+    transform: scaleY(1.09) rotate(1.5deg);
+    opacity: 1;
+  }
+}
+
+.candle-flame {
+  transform-origin: center bottom;
+  animation: flicker 1.35s ease-in-out infinite;
+}
+
+@keyframes smoke-rise {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-30px) scale(1.8);
+    opacity: 0;
+  }
+}
+
+.candle-smoke {
+  animation: smoke-rise 1.6s ease-out forwards;
+}
+
+@keyframes float-petal {
+  0% {
+    transform: translateY(-10%) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(110vh) translateX(48px) rotate(240deg);
+    opacity: 0;
+  }
+}
+
+.ambient-petal {
+  animation: float-petal linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .candle-flame,
+  .candle-smoke,
+  .ambient-petal {
+    animation: none;
+  }
+}
